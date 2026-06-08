@@ -67,6 +67,28 @@ Godot 4.4 added first-class `@abstract` classes and methods, which we rely on fo
 the OOP contracts above (`Stage`, `Cheatable`). On older 4.x you would have to
 emulate abstractness with runtime errors. Pin the version once Godot is installed.
 
+## Art pipeline — develop with boxes, drop in art later
+Art is decoupled from code so the game is fully playable before any sprite
+exists. The rule: **code/scenes reference an asset by id, never by image path.**
+
+- `game/core/art_spec.gd` — `ArtSpec`: the contract for one asset (id, size,
+  pivot, frames). Dimensions are the source of truth; the picture is swappable.
+- `game/assets/art_catalog.gd` — `ArtCatalog` (static): the registry of all
+  assets + their dimensions, and texture resolution. `get_texture(id)` returns
+  the real PNG at `res://game/assets/art/{id}.png` if it exists, else a
+  `PlaceholderTexture2D` at the correct size.
+- `game/core/placeholder_sprite.gd` — `PlaceholderSprite` (`@tool`): a node you
+  put in scenes with an `art_id`. Draws a labeled, category-tinted box at the
+  exact spec size/pivot until real art exists, then draws the art — no
+  repositioning. Visible in the editor.
+- `tools/export_art_spec.gd` — `EditorScript` that regenerates `docs/ART_SPEC.md`
+  FROM the catalog (run via File > Run). The artist brief is generated from the
+  game, so it can never drift.
+
+Delivering art = drop a correctly-named, correctly-sized PNG into
+`game/assets/art/`. No code or scene changes. Virtual resolution is 1920×1080
+(`[display]` in `project.godot`).
+
 ## Multiplayer (future, not built yet)
 When we add it: serialize `EventBus` events, send over Godot's high-level
 multiplayer (ENet for desktop-to-desktop is fine here since both players are on
