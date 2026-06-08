@@ -1,0 +1,28 @@
+; Godot project configuration.
+; NOTE: created before Godot was installed. Open it once in the Godot 4.4+ editor
+; to let it normalize/regenerate. Autoloads and the main settings below are the
+; intended baseline.
+
+config_version=5
+
+[application]
+
+config/name="Mercado Cardonal"
+config/description="A 2D meme game: be a feriante, shout for clients, weigh, bag, (maybe) cheat."
+config/features=PackedStringArray("4.4", "GL Compatibility")
+run/main_scene=""
+
+[autoload]
+
+EventBus="*res://game/autoload/event_bus.gd"
+GameState="*res://game/autoload/game_state.gd"
+ReputationSystem="*res://game/autoload/reputation_system.gd"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+
+[audio]
+
+driver/enable_input=true

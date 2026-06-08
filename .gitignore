@@ -1,0 +1,18 @@
+# Godot 4
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+*.translation
+
+# Exported builds
+build/
+*.exe
+*.pck
+*.x86_64
+
+# OS / editor
+.DS_Store
+*~
+.idea/
+.vscode/
