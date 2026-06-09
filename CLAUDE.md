@@ -20,6 +20,14 @@ code is organized.
 - **Later:** Multiplayer (streamer vs streamer). We do NOT build it now, but we
   build the *seam* it plugs into now (see Hard Rule 1).
 
+## Start here every session
+Read **`devlog/`** first — the latest file in `devlog/sessions/`, any active
+`devlog/plans/`, and skim `devlog/decisions/`. It is the project's working memory:
+what we did, what's planned, and why we made (or changed) decisions. Then read the
+rest of this file and `docs/`. **Log your work back into `devlog/`** — update the
+session log, advance the active plan, and add an ADR in `devlog/decisions/` when a
+real decision is made or reversed.
+
 ## Hard Rules
 
 ### 1. State is separate from rendering. State changes ONLY through events.
